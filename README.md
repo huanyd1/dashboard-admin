@@ -1,59 +1,70 @@
-# DashboardAdmin
+# Dashboard Admin
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+Admin dashboard front-end built with **Angular 21** and **Tailwind CSS 4**.
 
-## Development server
+> 🚧 **Status: early development.** The project is currently a fresh Angular 21 workspace with Tailwind wired up. Pages, routes and the API connection are not built yet. The plan is to pair it with an **ASP.NET Core** backend and **SignalR** for real-time updates.
 
-To start a local development server, run:
+## Tech stack
 
-```bash
-ng serve
-```
+| Layer | Tech |
+|---|---|
+| Framework | Angular 21 (standalone components, signals) |
+| Styling | Tailwind CSS 4 (via `@tailwindcss/postcss`) |
+| Unit tests | Vitest + jsdom |
+| Language | TypeScript 5.9 |
+| Package manager | npm 11 |
+| Backend *(planned)* | ASP.NET Core + SignalR |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting started
 
-## Code scaffolding
+### Prerequisites
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Node.js**: an LTS version supported by Angular 21 (see the [Angular version compatibility table](https://angular.dev/reference/versions))
+- **npm 11** (pinned in `package.json` → `packageManager`)
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Install & run
 
 ```bash
-ng build
+git clone https://github.com/huanyd1/dashboard-admin.git
+cd dashboard-admin
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Then open <http://localhost:4200/>. The app reloads automatically when you change a source file.
 
-## Running unit tests
+## Scripts
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| Command | What it does |
+|---|---|
+| `npm start` | Start the dev server (`ng serve`) |
+| `npm run build` | Production build into `dist/` |
+| `npm run watch` | Rebuild on change with the development configuration |
+| `npm test` | Run unit tests with Vitest |
 
-```bash
-ng test
+## Project structure
+
+```
+dashboard-admin/
+├── public/              # Static assets (favicon, ...)
+├── src/
+│   ├── app/
+│   │   ├── app.ts           # Root component
+│   │   ├── app.html         # Root template
+│   │   ├── app.config.ts    # App-wide providers (router, error listeners)
+│   │   └── app.routes.ts    # Route definitions
+│   ├── index.html
+│   ├── main.ts          # Bootstrap entry point
+│   └── styles.css       # Global styles (Tailwind import)
+├── angular.json
+└── package.json
 ```
 
-## Running end-to-end tests
+## Code style
 
-For end-to-end (e2e) testing, run:
+- Prettier: `printWidth: 100`, single quotes, Angular parser for `.html` files (configured in `package.json`)
+- Indentation and line endings follow `.editorconfig`
 
-```bash
-ng e2e
-```
+## Author
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Đỗ Văn Huân** · Backend Engineer, Fintech / Payments · [GitHub](https://github.com/huanyd1)
